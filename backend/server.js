@@ -10,14 +10,7 @@ const app = express();
 
 // Middleware
 const corsOptions = {
-  origin: function (origin, callback) {
-    // Allow any localhost port or no origin (like mobile apps/curl)
-    if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: true, // Allows any origin for EC2 testing
   credentials: true,
   optionsSuccessStatus: 200
 };
